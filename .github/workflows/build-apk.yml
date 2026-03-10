@@ -27,12 +27,16 @@ jobs:
           flutter config --enable-android
           flutter doctor -v
 
+      - name: Accept Android licenses
+        run: |
+          yes | flutter doctor --android-licenses
+
       - name: Generate project + inject blueprint
         run: |
-          bash scripts/generate_project.sh pomopet ./pomopet ./pomopet_blueprint
+          bash scripts/generate_project.sh pomopet ./_app ./pomopet_blueprint
 
       - name: Build debug APK
-        working-directory: ./pomopet
+        working-directory: ./_app
         run: |
           flutter build apk --debug
 
@@ -40,4 +44,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pomopet-debug-apk
-          path: pomopet/build/app/outputs/flutter-apk/app-debug.apk
+          path: _app/build/app/outputs/flutter-apk/app-debug.apk
