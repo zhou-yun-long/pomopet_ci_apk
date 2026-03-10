@@ -5,9 +5,11 @@ PROJECT_NAME=${1:-pomopet}
 OUT_DIR=${2:-$PWD/$PROJECT_NAME}
 BLUEPRINT_DIR=${3:-$PWD/pomopet_blueprint}
 
-rm -rf "$OUT_DIR"
-flutter create "$PROJECT_NAME"
-mv "$PROJECT_NAME" "$OUT_DIR"
+TEMP_DIR="_flutter_temp_build"
+
+rm -rf "$OUT_DIR" "$TEMP_DIR"
+flutter create "$TEMP_DIR"
+mv "$TEMP_DIR" "$OUT_DIR"
 
 cd "$OUT_DIR"
 mkdir -p assets/config
@@ -21,7 +23,7 @@ if [ -f lib/main_skeleton.dart ]; then
   cp lib/main_skeleton.dart lib/main.dart
 fi
 
-# Patch pubspec (append deps and assets; OK for a generated project)
+# Patch pubspec
 cat >> pubspec.yaml <<'YAML'
 
 dependencies:
